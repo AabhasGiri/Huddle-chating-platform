@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huddle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="auth" class="login hidden">
+    <section class="login-card">
+      <h1 class="brand">Huddle</h1>
+      <p class="tagline">Chat live with other people in rooms you create or join.</p>
+      <div class="seg" role="group" aria-label="Account">
+        <button id="tab-login" type="button" aria-pressed="true">Log in</button>
+        <button id="tab-register" type="button" aria-pressed="false">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-user">Username</label>
+        <input id="auth-user" maxlength="20" autocomplete="username" required>
+        <label for="auth-pass">Password</label>
+        <input id="auth-pass" type="password" maxlength="72" autocomplete="current-password" required>
+        <p id="auth-hint" class="hint"></p>
+        <button id="auth-submit" class="primary" type="submit">Log in</button>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <span class="brand small">Huddle</span>
+        <button id="close-side" class="icon-btn only-mobile" aria-label="Close menu">✕</button>
+      </div>
+
+      <form id="new-room-form" class="new-room">
+        <h2>New room</h2>
+        <input id="new-room-name" maxlength="32" placeholder="Room name" aria-label="Room name" required>
+        <input id="new-room-pass" type="password" maxlength="72" placeholder="Password (optional, makes it private)" aria-label="Room password (optional)" autocomplete="new-password">
+        <button class="accent" type="submit">Create room</button>
+      </form>
+
+      <h2>Rooms</h2>
+      <ul id="room-list" class="room-list"></ul>
+
+      <div class="me">
+        <span>Signed in as <strong id="me-name"></strong></span>
+        <div class="me-actions">
+          <button id="open-admin" class="link-btn light hidden" type="button">Accounts</button>
+          <button id="logout" class="link-btn light" type="button">Log out</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="chat">
+      <header class="chat-head">
+        <button id="open-side" class="icon-btn only-mobile" aria-label="Open rooms">☰</button>
+        <div class="title-wrap">
+          <h2 id="room-title"></h2>
+          <p id="member-line" class="muted"></p>
+        </div>
+        <button id="open-people" class="ghost" type="button">People</button>
+        <button id="copy-link" class="ghost" type="button">Invite link</button>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing"></div>
+
+      <form id="send-form" class="send">
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="hidden" aria-label="Choose an image">
+        <button id="attach-btn" class="ghost" type="button" aria-label="Send an image">Image</button>
+        <input id="msg-input" maxlength="1000" autocomplete="off" placeholder="Write a message" aria-label="Message">
+        <button class="primary" type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <dialog id="dlg-people">
+    <div class="dlg-head"><h2 id="people-title">People</h2><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <ul id="people-list" class="plain-list"></ul>
+    <section id="mod-section" class="hidden">
+      <h3>Banned from this room</h3>
+      <ul id="ban-list" class="plain-list"></ul>
+      <button id="delete-room" class="danger hidden" type="button">Delete this room</button>
+    </section>
+  </dialog>
+
+  <dialog id="dlg-password">
+    <form id="password-form">
+      <div class="dlg-head"><h2 id="password-title">Private room</h2></div>
+      <p class="muted">Enter the password the room owner gave you.</p>
+      <input id="password-input" type="password" maxlength="72" autocomplete="off" aria-label="Room password" required>
+      <p id="password-error" class="error" role="alert"></p>
+      <div class="dlg-actions">
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Join room</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-admin">
+    <div class="dlg-head"><h2>Accounts</h2><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <input id="admin-search" placeholder="Search usernames" aria-label="Search usernames">
+    <ul id="admin-list" class="plain-list"></ul>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
